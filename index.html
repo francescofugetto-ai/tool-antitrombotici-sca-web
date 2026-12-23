@@ -263,6 +263,7 @@ html.js.motore-ko #nomotore{display:block}
   <div class="meta-row">
     <span class="meta-chip"><strong>Fonte</strong> 2023 ESC Guidelines for the management of acute coronary syndromes, e il suo Supplementary data</span>
     <span class="meta-chip"><strong>Calcolo</strong> Rec. Table 5, p. 3758 · Fig. 10, p. 3755 · Tab. 6, p. 3751 · Tab. 7, p. 3760 · Suppl., Tab. S15, p. 29</span>
+    <span class="meta-chip"><strong>Rene, accanto alla Tab. S15</strong> schede tecniche di antiaggreganti ed eparina, citate per principio attivo, 23/12/2026</span>
   </div>
 </header>
 
@@ -351,7 +352,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questo paziente</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191, e il suo Supplementary data — antiaggreganti e anticoagulanti (Rec. Table 5, p. 3758; Rec. Table 5 continua, p. 3759), schema per scenario (Fig. 10, p. 3755), anticoagulanti nella PCI primaria e HIT (p. 3754), pazienti senza riperfusione (p. 3762), dosi (Tab. 6, p. 3751), strategie contro il sanguinamento e anticoagulante orale (Tab. 7, p. 3760), dosi nella malattia renale cronica (Suppl., Tab. S15, p. 29). Cangrelor: scheda tecnica (EMA), letta il 01/10/2026. Ogni numero mostrato porta la pagina.<br><br>
+  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191, e il suo Supplementary data — antiaggreganti e anticoagulanti (Rec. Table 5, p. 3758; Rec. Table 5 continua, p. 3759), schema per scenario (Fig. 10, p. 3755), anticoagulanti nella PCI primaria e HIT (p. 3754), pazienti senza riperfusione (p. 3762), dosi (Tab. 6, p. 3751), strategie contro il sanguinamento e anticoagulante orale (Tab. 7, p. 3760), dosi nella malattia renale cronica (Suppl., Tab. S15, p. 29). Cangrelor: scheda tecnica (EMA), letta il 01/10/2026. Acido acetilsalicilico, clopidogrel, prasugrel, ticagrelor ed eparina sodica nell'insufficienza renale grave e in dialisi: schede tecniche (AIFA), rilette il 23/12/2026, accanto alla linea guida e mai al suo posto. Ogni numero mostrato porta la pagina.<br><br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica del farmaco</strong>. Non salva i dati e non li invia in rete.
 </div>
 </div>
@@ -381,7 +382,12 @@ html.js.motore-ko #nomotore{display:block}
        bolo di UFH alla PCI. p. 3754: bivalirudina con HIT pregressa.
      p. 3762 — senza riperfusione: ticagrelor meglio del clopidogrel;
        prasugrel solo se la coronarografia conferma la malattia coronarica.
-     Tab. 6, p. 3751 — dosi; Tab. 7, p. 3760 — OAC e PPI; S15, p. 29 — eGFR. */
+     Tab. 6, p. 3751 — dosi; Tab. 7, p. 3760 — OAC e PPI; S15, p. 29 — eGFR.
+     Schede tecniche (decisione del medico del 23/12/2026): la linea guida per
+       prima, la scheda accanto solo dove dice altro. Acido acetilsalicilico:
+       4.3 controindicato nella «grave insufficienza renale» senza soglia
+       (lettura nostra: <30), 4.1 indicato in emodialisi. Stadio 5: nessuna
+       dose di P2Y12, decide il centro. */
   var SOGLIE = { bmiAgg:30, anziano:70, prasu75:75, enox75:75, gi65:65 };
 
   /* ═══ FUNZIONI PURE ═══════════════════════════════════════════════════ */
@@ -593,7 +599,7 @@ html.js.motore-ko #nomotore{display:block}
     var hr = "", cl = rn.cl;
     if (cl.clcr !== null) hr += '<div class="esito"><span class="big">Clearance ' + nf(cl.clcr, 0) + " mL/min</span>" + chip(cl.clcr < 30 ? "k4" : (cl.clcr <= 60 ? "k3" : "k1"), "Cockcroft-Gault, peso reale") + (cl.clcrAgg !== null ? '<span class="muted">sul peso aggiustato ' + nf(cl.pesoAgg, 0) + " kg (BMI " + nf(cl.bmi) + ") sarebbe " + nf(cl.clcrAgg, 0) + " mL/min</span>" : "") + "</div>";
     if (cl.sogliaFra !== null) hr += '<div class="esito">' + chip("k3", "al confine") + '<span class="muted">fra la clearance sul peso reale (' + nf(cl.clcr, 0) + ") e quella sul peso aggiustato (" + nf(cl.clcrAgg, 0) + ") passa la soglia di " + cl.sogliaFra + " mL/min: le dosi seguono il peso reale, la scelta è clinica</span></div>";
-    else hr += '<div class="esito">' + chip("kx", "clearance —") + '<span class="muted">mancano: ' + cl.manca.join(", ") + "</span></div>";
+    if (cl.clcr === null) hr += '<div class="esito">' + chip("kx", "clearance —") + '<span class="muted">mancano: ' + cl.manca.join(", ") + "</span></div>";
     if (rn.dialisi) hr += '<div class="esito">' + chip("k4", "dialisi") + '<span class="muted">vale lo stadio 5 della S15</span></div>';
     else if (rn.egfr !== null) hr += '<div class="esito">' + chip(rn.stadio === 5 ? "k4" : (rn.stadio === 4 ? "k3" : "k1"), "eGFR " + nf(rn.egfr, 0) + (rn.stadio === 3 ? " · stadio 1–3" : " · stadio " + rn.stadio)) + "</div>";
     else hr += '<div class="esito">' + chip("kx", "eGFR —") + '<span class="muted">la Tab. S15 ragiona in eGFR: senza, vale solo la clearance</span></div>';
@@ -601,10 +607,14 @@ html.js.motore-ko #nomotore{display:block}
 
     /* antiaggreganti */
     var p = p2y12(s, rn), h = "";
+    var grave = rn.stadio === 5 || rn.stadio === 4 || (rn.crcl !== null && rn.crcl < 30);
+    function sch(m, x) { return pgs("scheda tecnica di " + m + ", " + x); }
     h += passo("<b>Acido acetilsalicilico</b> 150–300 mg per os (75–250 mg e.v.), poi 75–100 mg al giorno " + corPill("I", "A") + pgs(R5) + ". Rene: nessun aggiustamento" + pgs(T6 + "; " + S15) + ".");
+    if (grave) h += nota("", "<b>Contrasto sul rene.</b> La linea guida non aggiusta l'acido acetilsalicilico, nemmeno negli stadi 4 e 5" + pgs(S15) + ". La scheda tecnica lo <b>controindica nella grave insufficienza renale</b>, senza dare una soglia (lettura nostra: sotto 30)" + sch("acido acetilsalicilico", "4.3") + ", e insieme lo indica per la prevenzione cardiovascolare in emodialisi" + sch("acido acetilsalicilico", "4.1") + ". <b>Decide il centro.</b>");
     if (!p.f) h += '<div class="esito">' + chip("kx", "P2Y12 —") + '<span class="muted">' + p.perche + "</span></div>";
     else if (p.st5) {
-      h += nota("stop", "<b>Stadio 5</b> (eGFR &lt;15 o dialisi): ticagrelor e prasugrel <b>non raccomandati</b>; sul clopidogrel <b>nessuna informazione</b>" + pgs(S15) + ". Il solo non escluso è il clopidogrel (300–600 mg di carico, poi 75 mg" + pgs(T6) + "), senza dati: la scelta è clinica.");
+      h += nota("stop", "<b>Stadio 5</b> (eGFR &lt;15 o dialisi): <b>quale P2Y12, e a quale dose, lo decide il centro</b>. La linea guida non raccomanda ticagrelor e prasugrel, e sul clopidogrel non ha <b>nessuna informazione</b>" + pgs(S15) + ".");
+      h += nota("info", "<b>Che cosa dicono le schede tecniche.</b> <b>Clopidogrel</b>: esperienza limitata, usare con cautela; con clearance 5–15 inibizione piastrinica più bassa del 25%" + sch("clopidogrel", "4.2, 4.4, 5.2") + ". <b>Ticagrelor</b>: nessun aggiustamento; in emodialisi esposizione +38%, non dializzabile" + sch("ticagrelor", "4.2, 5.2") + ". <b>Prasugrel</b>: nessun aggiustamento, anche nel rene terminale; esperienza limitata e più rischio di sanguinamento, cautela" + sch("prasugrel", "4.2, 4.4") + ".");
       if (p.oac) h += nota("", "Con l'anticoagulante orale: ticagrelor o prasugrel nella triplice " + corPill("III", "C") + pgs(R5b) + "; niente pretrattamento" + pgs(T7) + ".");
     } else {
       var dose = { prasugrel:"60 mg di carico, poi <b>" + (p.cinque ? "5" : "10") + " mg</b> al giorno", ticagrelor:"180 mg di carico, poi 90 mg due volte al giorno", clopidogrel:"300–600 mg di carico, poi 75 mg al giorno" }[p.f];
@@ -651,6 +661,7 @@ html.js.motore-ko #nomotore{display:block}
       ha += passo("Anticoagulazione parenterale a tutti, alla diagnosi " + corPill("I", "A") + pgs(R5) + ".");
       if (a.hit) ha += nota("stop", "<b>HIT pregressa</b>: niente eparine. " + (a.f === "bivalirudina" ? "La bivalirudina è l'alternativa raccomandata all'UFH" + pgs(P54) + "." : "Il fondaparinux è un'alternativa, non autorizzata per la HIT" + pgs("ESC 2023 · Suppl., p. 28") + "; in sala niente bolo di UFH: bivalirudina" + pgs(P54) + "."));
       if (a.fondaNo) ha += nota("stop", "<b>Fondaparinux escluso</b>: " + a.fondaNo + pgs(T6 + "; " + S15) + ". La Fig. 10 lo preferisce all'enoxaparina; con lo stadio 5 resta l'eparina non frazionata, che non chiede aggiustamenti" + pgs(S15) + ".");
+      if (a.f === "ufh" && grave) ha += nota("", "<b>Contrasto sul rene, eparina.</b> La scheda tecnica la controindica nelle «patologie renali gravi», senza dare una soglia (lettura nostra: sotto 30)" + sch("eparina sodica", "4.3") + ". <b>Prevale la linea guida</b>; potassio prima e durante" + sch("eparina sodica", "4.4") + ".");
       if (a.f === "ufh") {
         if (s.scen === "pcp") {
           if (pe !== null) { var pb = eparinaPci(pe, false), pg2 = eparinaPci(pe, true); ha += passo("<b>Bolo in sala " + nu(pb[0]) + "–" + nu(pb[1]) + " UI</b> (70–100 UI/kg) " + corPill("I", "C") + pgs(R5) + "; con un GP IIb/IIIa " + nu(pg2[0]) + "–" + nu(pg2[1]) + " UI (50–70 UI/kg)" + pgs(S15) + ". Rene: nessun aggiustamento" + pgs(S15) + ".", true); }
@@ -731,11 +742,12 @@ html.js.motore-ko #nomotore{display:block}
     if (cl.clcr !== null && s.alt === null) lim.push("Altezza non indicata: il BMI non si calcola, e accanto alla clearance sul peso reale manca quella sul peso aggiustato, che nell'obeso è più bassa.");
     lim.push("L'alto rischio emorragico lo valuta chi compila, con i criteri ARC-HBR (Suppl., sezione 8.2.2.3).");
     lim.push("L'«anziano» per il clopidogrel ha confini diversi negli studi, fra 70 e 80 anni" + pgs(R5b) + ": lo strumento lo propone dai 70, insieme alla fragilità che solo il clinico vede.");
+    if (grave) lim.push("La scheda dell'acido acetilsalicilico scrive «grave insufficienza renale» senza un numero: qui si legge clearance o eGFR sotto 30, o dialisi. È una lettura nostra.");
     if (s.scen === "pcp") lim.push("La dose di enoxaparina nella PCI primaria non è nella Tab. 6: resta " + dv() + ".");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
 
     function bar(id, k, x) { var b = el(id); b.className = "cat " + k; b.innerHTML = x; }
-    bar("barP2", p.f ? (p.st5 ? "k4" : "k1") : "kx", p.f ? (p.st5 ? "stadio 5" : p.f + (p.f === "prasugrel" && p.cinque ? " 5 mg" : "")) : "—");
+    bar("barP2", p.f ? (p.st5 ? "k4" : "k1") : "kx", p.f ? (p.st5 ? "stadio 5: decide il centro" : p.f + (p.f === "prasugrel" && p.cinque ? " 5 mg" : "")) : "—");
     bar("barAc", a.f ? "k1" : "kx", a.f ? NOMI[a.f] : "—");
     var kr = rn.stadio === 5 ? "k4" : ((rn.stadio === 4 || (rn.crcl !== null && rn.crcl < 30)) ? "k3" : (rn.noto ? "k1" : "kx"));
     bar("barRene", kr, rn.dialisi ? "dialisi" : (rn.crcl !== null ? "ClCr " + nf(rn.crcl, 0) : (rn.egfr !== null ? "eGFR " + nf(rn.egfr, 0) : "—")));
