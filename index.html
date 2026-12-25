@@ -305,8 +305,9 @@ html.js.motore-ko #nomotore{display:block}
 
 <div class="stage"><span class="stage-n">3</span><span class="stage-t">Le condizioni che cambiano il farmaco</span><span class="stage-w">Tab. 6 · Rec. Table 5 · Tab. 7</span></div>
 <div class="card">
-  <label class="chk"><input type="checkbox" id="ictus"><span class="tx">Ictus o TIA in passato<small>controindica il prasugrel (Tab. 6)</small></span></label>
-  <label class="chk"><input type="checkbox" id="ich30"><span class="tx">Emorragia intracranica in passato, o ictus ischemico negli ultimi 30 giorni<small>controindica gli inibitori GP IIb/IIIa (Tab. 6)</small></span></label>
+  <label class="chk"><input type="checkbox" id="ictus"><span class="tx">Ictus o TIA in passato<small>controindica il prasugrel: l'ictus per la linea guida (Tab. 6), l'ictus e il TIA per la scheda tecnica (4.3); e il cangrelor (scheda tecnica, 4.3). Un ictus emorragico si segna anche qui sotto</small></span></label>
+  <label class="chk"><input type="checkbox" id="ich"><span class="tx">Emorragia intracranica in passato, spontanea o traumatica<small>in qualunque momento: controindica il ticagrelor (scheda tecnica, 4.3) e gli inibitori GP IIb/IIIa (Tab. 6)</small></span></label>
+  <label class="chk"><input type="checkbox" id="ictus30"><span class="tx">Ictus ischemico negli ultimi 30 giorni<small>controindica gli inibitori GP IIb/IIIa (Tab. 6), e come ogni ictus il prasugrel e il cangrelor. Non il ticagrelor</small></span></label>
   <label class="chk"><input type="checkbox" id="lisi"><span class="tx">Fibrinolitico già somministrato</span></label>
   <label class="chk"><input type="checkbox" id="plt"><span class="tx">Piastrine &lt;100 000/mm³</span></label>
   <label class="chk"><input type="checkbox" id="hbr"><span class="tx">Alto rischio emorragico (ARC-HBR: un criterio maggiore o due minori)</span></label>
@@ -352,7 +353,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questo paziente</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191, e il suo Supplementary data — antiaggreganti e anticoagulanti (Rec. Table 5, p. 3758; Rec. Table 5 continua, p. 3759), schema per scenario (Fig. 10, p. 3755), anticoagulanti nella PCI primaria e HIT (p. 3754), pazienti senza riperfusione (p. 3762), dosi (Tab. 6, p. 3751), strategie contro il sanguinamento e anticoagulante orale (Tab. 7, p. 3760), dosi nella malattia renale cronica (Suppl., Tab. S15, p. 29). Cangrelor: scheda tecnica (EMA), letta il 01/10/2026. Acido acetilsalicilico, clopidogrel, prasugrel, ticagrelor ed eparina sodica nell'insufficienza renale grave e in dialisi: schede tecniche (AIFA), rilette il 23/12/2026, accanto alla linea guida e mai al suo posto. Ogni numero mostrato porta la pagina.<br><br>
+  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191, e il suo Supplementary data — antiaggreganti e anticoagulanti (Rec. Table 5, p. 3758; Rec. Table 5 continua, p. 3759), schema per scenario (Fig. 10, p. 3755), anticoagulanti nella PCI primaria e HIT (p. 3754), pazienti senza riperfusione (p. 3762), dosi (Tab. 6, p. 3751), strategie contro il sanguinamento e anticoagulante orale (Tab. 7, p. 3760), dosi nella malattia renale cronica (Suppl., Tab. S15, p. 29). Cangrelor: scheda tecnica (EMA), letta il 01/10/2026; il divieto dopo un ictus o un TIA (4.3), riletto il 25/12/2026. Ticagrelor dopo un'emorragia intracranica: scheda tecnica (EMA), 4.3, letta il 25/12/2026. Acido acetilsalicilico, clopidogrel, prasugrel, ticagrelor ed eparina sodica nell'insufficienza renale grave e in dialisi: schede tecniche (AIFA), rilette il 23/12/2026, accanto alla linea guida e mai al suo posto. Prasugrel dopo un TIA: scheda tecnica (EMA), 4.3, riletta il 25/12/2026. Triplice nel diabete: Marx N, Federici M, Schütt K, et al. 2023 ESC Guidelines for the management of cardiovascular disease in patients with diabetes. <em>Eur Heart J</em> 2023;44:4043–4140 — Rec. Table 14, p. 4081. Ogni numero mostrato porta la pagina.<br><br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica del farmaco</strong>. Non salva i dati e non li invia in rete.
 </div>
 </div>
@@ -383,11 +384,18 @@ html.js.motore-ko #nomotore{display:block}
      p. 3762 — senza riperfusione: ticagrelor meglio del clopidogrel;
        prasugrel solo se la coronarografia conferma la malattia coronarica.
      Tab. 6, p. 3751 — dosi; Tab. 7, p. 3760 — OAC e PPI; S15, p. 29 — eGFR.
+     Prasugrel: la Tab. 6 controindica solo l'ictus pregresso; il TIA lo aggiunge
+       la scheda tecnica, 4.3 (EMA, riletta il 25/12/2026).
+     Ticagrelor: mai dopo un'emorragia intracranica, spontanea o traumatica, in
+       qualunque momento — scheda tecnica, 4.3 (EMA, riletta il 25/12/2026). La
+       Tab. 6 non lo dice. Cangrelor: mai dopo un ictus o un TIA, scheda 4.3.
+       Decisioni del medico del 25/12/2026.
      Schede tecniche (decisione del medico del 23/12/2026): la linea guida per
        prima, la scheda accanto solo dove dice altro. Acido acetilsalicilico:
        4.3 controindicato nella «grave insufficienza renale» senza soglia
        (lettura nostra: <30), 4.1 indicato in emodialisi. Stadio 5: nessuna
        dose di P2Y12, decide il centro. */
+  var DV = '<span class="dv">DA VERIFICARE</span>';
   var SOGLIE = { bmiAgg:30, anziano:70, prasu75:75, enox75:75, gi65:65 };
 
   /* ═══ FUNZIONI PURE ═══════════════════════════════════════════════════ */
@@ -431,37 +439,47 @@ html.js.motore-ko #nomotore{display:block}
   function p2y12(s, rn) {
     if (!s.scen) return { f:null, perche:"serve lo scenario (passo 1)" };
     if (!s.valutati) return { f:null, perche:"conferma le condizioni del passo 3" };
-    var o = { f:null, alt:[], no:[], pre:null, pci:s.scen !== "medica" }, ictus = s.ictus || s.ich30;
+    /* ictus: qualunque ictus o TIA. L'emorragia intracranica ci entra anche se e' stata traumatica: la casella non distingue, e per il
+       prasugrel e il cangrelor si tiene la lettura piu' prudente (nostra). Per il ticagrelor conta la sola emorragia intracranica. */
+    var o = { f:null, alt:[], no:[], pre:null, pci:s.scen !== "medica" }, ich = !!s.ich, vero = !!(s.ictus || s.ictus30), ictus = vero || ich;
+    o.ictus = ictus; o.ich = ich; o.soloIch = ich && !vero;     /* da qui in poi i farmaci vietati non si nominano come via: 25/12/2026, scelte del medico */
+    var NO_TICA = ["ticagrelor: un'emorragia intracranica in passato lo controindica, spontanea o traumatica, in qualunque momento. Se lo prende già, non si prosegue: si cambia. Come si passa a un altro, e con quale carico, la scheda non lo dice: " + DV, "", "", "scheda tecnica di ticagrelor, 4.3"];
+    var NO_PRASU = o.soloIch ? ["prasugrel: un'emorragia intracranica spontanea è un ictus emorragico, e lo controindica. Se è stata traumatica la scheda non la nomina: qui si esclude lo stesso, per prudenza. È una lettura nostra. Se lo prende già, non si prosegue: si cambia", "", "", "ESC 2023, Tab. 6, p. 3751 · scheda tecnica di prasugrel, 4.3"] : ["prasugrel: ictus o TIA pregresso lo controindica. La linea guida nomina solo l'ictus, la scheda tecnica l'ictus e il TIA. Se lo prende già, non si prosegue: si cambia", "", "", "ESC 2023, Tab. 6, p. 3751 · scheda tecnica di prasugrel, 4.3"];
     if (s.oac === "noac" || s.oac === "avk") {
       o.f = "clopidogrel"; o.oac = true; o.c = "I"; o.l = "A";
-      o.no.push(["ticagrelor o prasugrel nella triplice", "III", "C", "ESC 2023, Rec. Table 5, p. 3759"]);
+      if (ich) o.no.push(NO_TICA);
+      else o.no.push([(ictus ? "ticagrelor" : "ticagrelor o prasugrel") + " nella triplice", "III", "C", "ESC 2023, Rec. Table 5, p. 3759"]);
+      if (ictus) o.no.push(NO_PRASU);
       o.pre = { t:"niente pretrattamento con il P2Y12", src:"ESC 2023, Tab. 7, p. 3760" };
       if (rn.stadio === 5) o.st5 = true;
       return o;
     }
-    if (rn.stadio === 5) { o.f = "clopidogrel"; o.st5 = true; o.no.push(["ticagrelor e prasugrel nello stadio 5", "", "", "ESC 2023 · Suppl., Tab. S15, p. 29"]); return o; }
+    if (rn.stadio === 5) { o.f = "clopidogrel"; o.st5 = true; o.no.push(["ticagrelor e prasugrel nello stadio 5", "", "", "ESC 2023 · Suppl., Tab. S15, p. 29"]); if (ich) o.no.push(NO_TICA); if (ictus) o.no.push(NO_PRASU); return o; }
     var anziano = s.eta !== null && s.eta >= SOGLIE.anziano;
-    if (s.scen === "medica") {
+    if (ich) {          /* prasugrel e ticagrelor esclusi insieme: resta il clopidogrel, I C «se gli altri sono controindicati» (Rec. Table 5) */
+      o.f = "clopidogrel"; o.c = "I"; o.l = "C"; o.due = true;
+      o.no.push(NO_TICA, NO_PRASU);
+    } else if (s.scen === "medica") {
       o.f = "ticagrelor"; o.c = "I"; o.l = "B";
       o.alt.push(["clopidogrel, se il ticagrelor non c'è, non è tollerato o è controindicato", "I", "C"]);
       if (anziano) o.alt.push(["clopidogrel nell'anziano, specie con HBR: buon beneficio netto (p. 3762)", "IIb", "B"]);
-      o.no.push(["prasugrel senza coronarografia: solo se la malattia coronarica è confermata", "", "", "ESC 2023, p. 3762"]);
+      o.no.push(ictus ? NO_PRASU : ["prasugrel senza coronarografia: solo se la malattia coronarica è confermata", "", "", "ESC 2023, p. 3762"]);
       return o;
-    }
-    if (!ictus) {
+    } else if (!ictus) {
       o.f = "prasugrel"; o.c = "I"; o.l = "B"; o.pref = true;
       o.cinque = (s.peso !== null && s.peso < 60) || (s.eta !== null && s.eta >= SOGLIE.prasu75);
       o.alt.push(["ticagrelor", "I", "B"]);
     } else {
       o.f = "ticagrelor"; o.c = "I"; o.l = "B";
-      o.no.push(["prasugrel: ictus o TIA pregresso lo controindica", "", "", "ESC 2023, Tab. 6, p. 3751"]);
+      o.no.push(NO_PRASU);
     }
-    o.alt.push(["clopidogrel, se prasugrel e ticagrelor non ci sono, non sono tollerati o sono controindicati", "I", "C"]);
-    if (anziano && s.hbr) o.alt.push(["clopidogrel nell'anziano con alto rischio emorragico", "IIb", "B"]);
+    if (s.scen === "medica") return o;
+    if (!ich) o.alt.push([ictus ? "clopidogrel, se il ticagrelor non c'è, non è tollerato o è controindicato" : "clopidogrel, se prasugrel e ticagrelor non ci sono, non sono tollerati o sono controindicati", "I", "C"]);
+    if (anziano && s.hbr && !ich) o.alt.push(["clopidogrel nell'anziano con alto rischio emorragico", "IIb", "B"]);
     if (s.scen === "pcp") o.pre = { t:"il pretrattamento si può considerare", c:"IIb", l:"B" };
     if (s.scen === "precoce") o.pre = { t:"niente pretrattamento di routine: il carico ad anatomia nota", c:"III", l:"A" };
     if (s.scen === "tardiva") o.pre = s.hbr ? { t:"con alto rischio emorragico la fonte non prevede il pretrattamento (la IIb C vale senza HBR)" }
-                                             : { t:"il pretrattamento si può considerare; la fonte non dice con quale farmaco, e il prasugrel è raccomandato in chi procede a PCI", c:"IIb", l:"C" };
+                                             : { t:"il pretrattamento si può considerare; la fonte non dice con quale farmaco" + (ich ? ", e qui resta il clopidogrel" : ictus ? "" : ", e il prasugrel è raccomandato in chi procede a PCI"), c:"IIb", l:"C" };
     return o;
   }
 
@@ -508,7 +526,8 @@ html.js.motore-ko #nomotore{display:block}
     if (s.scen === "medica") return { esito:"nopci" };
     if (!s.valutati) return { esito:null, perche:"conferma le condizioni del passo 3" };
     var ci = [];
-    if (s.ich30) ci.push("emorragia intracranica pregressa o ictus ischemico nei 30 giorni");
+    if (s.ich) ci.push("emorragia intracranica pregressa");
+    if (s.ictus30) ci.push("ictus ischemico nei 30 giorni");
     if (s.lisi) ci.push("fibrinolisi");
     if (s.plt) ci.push("piastrine <100 000");
     if (ci.length) return { esito:"ci", ci:ci };
@@ -555,11 +574,11 @@ html.js.motore-ko #nomotore{display:block}
   function nota(g, t) { return '<div class="nota ' + (g || "") + '">' + t + "</div>"; }
   function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
   function passo(t, att) { return '<div class="passo' + (att ? " att" : "") + '"><span class="ico">' + (att ? "→" : "·") + '</span><span class="tx">' + t + "</span></div>"; }
-  function dv() { return '<span class="dv">DA VERIFICARE</span>'; }
+  function dv() { return DV; }
   var R5 = "ESC 2023, Rec. Table 5, p. 3758", R5b = "ESC 2023, Rec. Table 5, p. 3759", F10 = "ESC 2023, Fig. 10, p. 3755", T6 = "ESC 2023, Tab. 6, p. 3751", T7 = "ESC 2023, Tab. 7, p. 3760", S15 = "ESC 2023 · Suppl., Tab. S15, p. 29", P54 = "ESC 2023, p. 3754", P62 = "ESC 2023, p. 3762";
 
   function S() {
-    var ids = ["dialisi", "ictus", "ich30", "lisi", "plt", "hbr", "hit", "valutati", "gi_storia", "gi_fans", "gi_disp", "gi_rge", "gi_hp", "gi_alcol", "gi_valutati"], s = {}, i;
+    var ids = ["dialisi", "ictus", "ich", "ictus30", "lisi", "plt", "hbr", "hit", "valutati", "gi_storia", "gi_fans", "gi_disp", "gi_rge", "gi_hp", "gi_alcol", "gi_valutati"], s = {}, i;
     for (i = 0; i < ids.length; i++) s[ids[i]] = ckv(ids[i]);
     s.eta = num("eta"); s.peso = num("peso"); s.alt = num("alt"); s.creat = num("creat"); s.egfr = num("egfr"); s.inr = num("inr");
     s.scen = radio("scen"); s.sesso = radio("sesso"); s.oac = radio("oac") || "no"; s.enox = radio("enox") || "no";
@@ -611,19 +630,25 @@ html.js.motore-ko #nomotore{display:block}
     function sch(m, x) { return pgs("scheda tecnica di " + m + ", " + x); }
     h += passo("<b>Acido acetilsalicilico</b> 150–300 mg per os (75–250 mg e.v.), poi 75–100 mg al giorno " + corPill("I", "A") + pgs(R5) + ". Rene: nessun aggiustamento" + pgs(T6 + "; " + S15) + ".");
     if (grave) h += nota("", "<b>Contrasto sul rene.</b> La linea guida non aggiusta l'acido acetilsalicilico, nemmeno negli stadi 4 e 5" + pgs(S15) + ". La scheda tecnica lo <b>controindica nella grave insufficienza renale</b>, senza dare una soglia (lettura nostra: sotto 30)" + sch("acido acetilsalicilico", "4.3") + ", e insieme lo indica per la prevenzione cardiovascolare in emodialisi" + sch("acido acetilsalicilico", "4.1") + ". <b>Decide il centro.</b>");
+    /* ESC 2023 sul diabete, Rec. Table 14, p. 4081: coronaropatia acuta o cronica, stent e indicazione all'anticoagulante. Accanto, non fusa: 25/12/2026 */
+    var TRIPLICE_DM = nota("info", "<b>Nel diabete, ESC 2023:</b> dopo uno stent, con l'indicazione all'anticoagulante, la triplice dura almeno 1 settimana " + corPill("I", "A") + "; se il rischio trombotico supera quello emorragico in quella persona, fino a 1 mese " + corPill("IIa", "C") + " e si può considerare <b>fino a 3 mesi</b> " + corPill("IIb", "C") + pgs("ESC 2023 diabete · Rec. Table 14, p. 4081") + ". Lo strumento segue la SCA 2023, e non cambia.");
+    var DUE = "<b>Prasugrel e ticagrelor sono esclusi tutti e due</b>, per l'emorragia intracranica in passato. Degli inibitori del P2Y12 per bocca resta il clopidogrel" + (p.st5 || p.oac ? "" : ", che la linea guida raccomanda quando gli altri sono controindicati " + corPill("I", "C") + pgs(R5)) + ". Se basti, e per quanto, lo <b>decide il team</b>.";
     if (!p.f) h += '<div class="esito">' + chip("kx", "P2Y12 —") + '<span class="muted">' + p.perche + "</span></div>";
     else if (p.st5) {
       h += nota("stop", "<b>Stadio 5</b> (eGFR &lt;15 o dialisi): <b>quale P2Y12, e a quale dose, lo decide il centro</b>. La linea guida non raccomanda ticagrelor e prasugrel, e sul clopidogrel non ha <b>nessuna informazione</b>" + pgs(S15) + ".");
-      h += nota("info", "<b>Che cosa dicono le schede tecniche.</b> <b>Clopidogrel</b>: esperienza limitata, usare con cautela; con clearance 5–15 inibizione piastrinica più bassa del 25%" + sch("clopidogrel", "4.2, 4.4, 5.2") + ". <b>Ticagrelor</b>: nessun aggiustamento; in emodialisi esposizione +38%, non dializzabile" + sch("ticagrelor", "4.2, 5.2") + ". <b>Prasugrel</b>: nessun aggiustamento, anche nel rene terminale; esperienza limitata e più rischio di sanguinamento, cautela" + sch("prasugrel", "4.2, 4.4") + ".");
-      if (p.oac) h += nota("", "Con l'anticoagulante orale: ticagrelor o prasugrel nella triplice " + corPill("III", "C") + pgs(R5b) + "; niente pretrattamento" + pgs(T7) + ".");
+      h += nota("info", "<b>Che cosa dicono le schede tecniche.</b> <b>Clopidogrel</b>: esperienza limitata, usare con cautela; con clearance 5–15 inibizione piastrinica più bassa del 25%" + sch("clopidogrel", "4.2, 4.4, 5.2") + ". <b>Ticagrelor</b>: nessun aggiustamento; in emodialisi esposizione +38%, non dializzabile" + sch("ticagrelor", "4.2, 5.2") + (p.ich ? "; <b>qui è controindicato</b>, per l'emorragia intracranica pregressa" + sch("ticagrelor", "4.3") + ". <b>Se lo prende già, non si prosegue: si cambia</b>" : "") + ". <b>Prasugrel</b>: nessun aggiustamento, anche nel rene terminale; esperienza limitata e più rischio di sanguinamento, cautela" + sch("prasugrel", "4.2, 4.4") + (p.ictus ? "; <b>qui è controindicato</b>, per " + (p.soloIch ? "l'emorragia intracranica pregressa, se spontanea; se traumatica si esclude per prudenza, è una lettura nostra" : "l'ictus o il TIA pregresso") + sch("prasugrel", "4.3") + ". <b>Se lo prende già, non si prosegue: si cambia</b>" : "") + ".");
+      if (p.ich) h += nota("stop", DUE);
+      if (p.oac) h += nota("", "Con l'anticoagulante orale: " + (p.ich ? "" : (p.ictus ? "ticagrelor" : "ticagrelor o prasugrel") + " nella triplice " + corPill("III", "C") + pgs(R5b) + "; ") + "niente pretrattamento" + pgs(T7) + ".") + TRIPLICE_DM;
     } else {
       var dose = { prasugrel:"60 mg di carico, poi <b>" + (p.cinque ? "5" : "10") + " mg</b> al giorno", ticagrelor:"180 mg di carico, poi 90 mg due volte al giorno", clopidogrel:"300–600 mg di carico, poi 75 mg al giorno" }[p.f];
       h += '<div class="esito"><span class="big">' + p.f.charAt(0).toUpperCase() + p.f.slice(1) + "</span>" + corPill(p.c, p.l) + "</div>";
       h += passo(dose + pgs(T6) + ". Rene: nessun aggiustamento specifico" + pgs(T6) + "; nessuno fino allo stadio 4" + pgs(S15) + ".");
-      if (p.oac) h += nota("", "Con l'anticoagulante orale, l'antiaggregante della duplice è <b>preferibilmente il clopidogrel</b> " + corPill("I", "A") + pgs(R5) + "; la triplice con acido acetilsalicilico dura fino a una settimana. Durata e fasi: Tool DAPT.");
+      if (p.ich) h += nota("stop", DUE);
+      if (p.oac) h += nota("", "Con l'anticoagulante orale, l'antiaggregante della duplice è <b>preferibilmente il clopidogrel</b> " + corPill("I", "A") + pgs(R5) + "; la triplice con acido acetilsalicilico dura fino a una settimana. Durata e fasi: Tool DAPT.") + TRIPLICE_DM + (p.ictus && !p.soloIch ? nota("stop", "<b>Prasugrel: controindicato</b> per l'ictus o il TIA pregresso" + pgs("ESC 2023, Tab. 6, p. 3751 · scheda tecnica di prasugrel, 4.3") + ". <b>Se lo prende già, non si prosegue: si cambia</b>, con il clopidogrel.") : "");
       if (p.f === "prasugrel") {
         h += nota("", "Nel naive che procede a PCI " + corPill("I", "B") + "; è <b>preferito al ticagrelor</b> " + corPill("IIa", "B") + pgs(R5) + "." + (p.cinque ? " Mantenimento 5 mg: " + ((s.peso !== null && s.peso < 60) ? "peso &lt;60 kg" : "") + ((s.peso !== null && s.peso < 60) && s.eta >= 75 ? " ed " : "") + (s.eta !== null && s.eta >= 75 ? "età ≥75 anni, dove la Tab. 6 chiede cautela e lo usa solo se ritenuto necessario" : "") + pgs(T6) + "." : (s.peso === null || s.eta === null ? " Servono peso ed età per il mantenimento (5 mg sotto i 60 kg o dai 75 anni)." : "")));
       }
+      if (p.f === "ticagrelor" && s.ictus) h += nota("stop", "<b>Solo se l'ictus non è stato emorragico.</b> Dopo un'emorragia intracranica, in qualunque momento, il ticagrelor è controindicato" + sch("ticagrelor", "4.3") + ": segnala al passo 3, e resta il clopidogrel.");
       if (p.f === "ticagrelor" && p.pci) h += nota("", "Qualunque strategia " + corPill("I", "B") + pgs(R5) + ".");
       if (p.f === "ticagrelor" && !p.pci) h += nota("", "Senza riperfusione il ticagrelor ha dato un beneficio rispetto al clopidogrel" + pgs(P62) + "; qualunque strategia " + corPill("I", "B") + pgs(R5) + ".");
       for (i = 0; i < p.alt.length; i++) h += passo("Alternativa: " + p.alt[i][0] + " " + corPill(p.alt[i][1], p.alt[i][2]) + pgs(R5) + ".");
@@ -631,7 +656,8 @@ html.js.motore-ko #nomotore{display:block}
       if (p.pre) h += passo("<b>Pretrattamento</b>: " + p.pre.t + (p.pre.c ? " " + corPill(p.pre.c, p.pre.l) : "") + pgs(p.pre.src || R5) + ".", true);
       if (p.pci) {
         h += passo("Con un inibitore GP IIb/IIIa il pretrattamento <b>non è raccomandato</b> " + corPill("III", "A") + pgs(R5) + ".");
-        h += passo("<b>Cangrelor</b> nel naive al P2Y12 che va a PCI, si può considerare " + corPill("IIb", "A") + pgs(R5) + ": 30 mcg/kg in bolo" + (s.peso !== null ? " (" + nf(0.03 * s.peso) + " mg)" : "") + ", poi 4 mcg/kg/min per almeno 2 h o per tutta la procedura; alla fine, clopidogrel 600 mg o prasugrel 60 mg (anche 30 minuti prima di chiudere); il ticagrelor 180 mg durante la PCI" + pgs(T6) + ". Rene: nessun aggiustamento, cautela con clearance 15–30 (scheda tecnica)." + ((s.ictus || s.ich30) ? " <b>Ictus o TIA pregresso: controindicato</b> dalla scheda tecnica (4.3)." : ""));
+        if (p.ictus) h += nota("stop", "<b>Cangrelor: non si dà.</b> Qualunque ictus o TIA in passato lo controindica" + pgs("scheda tecnica di cangrelor, 4.3") + "." + (p.soloIch ? " Un'emorragia intracranica spontanea è un ictus; se è stata traumatica la scheda non la nomina, e qui si esclude lo stesso, per prudenza: è una lettura nostra." : ""));
+        else h += passo("<b>Cangrelor</b> nel naive al P2Y12 che va a PCI, si può considerare " + corPill("IIb", "A") + pgs(R5) + ": 30 mcg/kg in bolo" + (s.peso !== null ? " (" + nf(0.03 * s.peso) + " mg)" : "") + ", poi 4 mcg/kg/min per almeno 2 h o per tutta la procedura; alla fine, clopidogrel 600 mg o prasugrel 60 mg (anche 30 minuti prima di chiudere); il ticagrelor 180 mg durante la PCI" + pgs(T6) + ". Rene: nessun aggiustamento, cautela con clearance 15–30 (scheda tecnica). Mai dopo un ictus o un TIA (scheda tecnica, 4.3).");
       }
     }
     el("outAnti").innerHTML = h;
@@ -733,7 +759,7 @@ html.js.motore-ko #nomotore{display:block}
       inc(g.esito === "dosi" && !g.tiro.nr && g.tiro.rid, "<b>Tirofiban e rene.</b> La Tab. 6 dimezza con clearance ≤60" + pgs(T6) + ", la S15 solo con eGFR &lt;30" + pgs(S15) + ". Lo strumento dimezza se una delle due lo chiede.") +
       inc(p.f === "prasugrel" && s.eta !== null && s.eta >= 75, "<b>Prasugrel dai 75 anni.</b> La Rec. Table 5 dà 5 mg come mantenimento " + corPill("I", "B") + pgs(R5) + "; la Tab. 6 chiede cautela e lo usa solo «se ritenuto necessario»" + pgs(T6) + ". Lo strumento lo propone a 5 mg e lo dice.") +
       inc(s.oac === "avk" && s.inr === 2.5, "<b>INR 2,5.</b> Rec. Table 5: bolo di UFH se INR &lt;2,5" + pgs(R5) + "; Tab. 7: niente UFH se INR &gt;2,5" + pgs(T7) + ". A 2,5 esatto nessuna delle due decide.") +
-      inc(s.oac === "noac" || s.oac === "avk", "<b>Fibrillazione atriale, ESC 2024</b> (scheda 10 del progetto, sezione 12). Uscita dopo questa linea guida, dice altrimenti su quattro punti: nessuna riga vieta ticagrelor o prasugrel nella triplice (qui III C), anche se il clopidogrel resta quello preferito; l'INR 2,0–2,5 con gli antiaggreganti è IIa C (qui IIa B); la triplice fino a 1 mese è IIa B dopo la PCI ad alto rischio ischemico (dopo la SCA IIa C, come qui), e nel diabetico con stent si può arrivare a 3 mesi, senza classe; il rischio di ictus si conta col CHA₂DS₂-VA, senza il punto del sesso. Questo strumento segue la SCA 2023.");
+      inc(s.oac === "noac" || s.oac === "avk", "<b>Fibrillazione atriale, ESC 2024</b> (scheda 10 del progetto, sezione 12). Uscita dopo questa linea guida, dice altrimenti su quattro punti: nessuna riga vieta ticagrelor o prasugrel nella triplice (qui III C" + (p.ich ? "; dopo un'emorragia intracranica restano controindicati tutti e due" : p.ictus ? "; dopo un ictus o un TIA il prasugrel resta controindicato" : "") + "), anche se il clopidogrel resta quello preferito; l'INR 2,0–2,5 con gli antiaggreganti è IIa C (qui IIa B); la triplice fino a 1 mese è IIa B dopo la PCI ad alto rischio ischemico (dopo la SCA IIa C, come qui), e la raccomandazione si ferma a <b>1 mese</b>" + pgs("ESC 2024 FA, Rec. Table 24, p. 3366 · qui p. 3759") + ": che nel diabetico con stent arrivare a 3 mesi «può essere utile», se il rischio trombotico supera quello emorragico, in quella linea guida lo dicono solo il testo e una nota della figura, senza classe" + pgs("ESC 2024 FA · p. 3365, nota b della Fig. 14") + "; la classe per i 3 mesi la dà la ESC 2023 sul diabete, " + corPill("IIb", "C") + pgs("Rec. Table 14, p. 4081") + "; il rischio di ictus si conta col CHA₂DS₂-VA, senza il punto del sesso. Questo strumento segue la SCA 2023.");
 
     var lim = [];
     lim.push("Durata della DAPT, triplice, de-escalation e monoterapia: Tool DAPT. Qui finisce la fase acuta.");
@@ -742,6 +768,7 @@ html.js.motore-ko #nomotore{display:block}
     if (cl.clcr !== null && s.alt === null) lim.push("Altezza non indicata: il BMI non si calcola, e accanto alla clearance sul peso reale manca quella sul peso aggiustato, che nell'obeso è più bassa.");
     lim.push("L'alto rischio emorragico lo valuta chi compila, con i criteri ARC-HBR (Suppl., sezione 8.2.2.3).");
     lim.push("L'«anziano» per il clopidogrel ha confini diversi negli studi, fra 70 e 80 anni" + pgs(R5b) + ": lo strumento lo propone dai 70, insieme alla fragilità che solo il clinico vede.");
+    if (!s.ich) lim.push("<b>Ticagrelor, due divieti che qui non si chiedono</b>: l'insufficienza epatica severa e un inibitore forte del CYP3A4 preso insieme, per esempio claritromicina o ketoconazolo. La scheda lo controindica in tutti e due i casi" + pgs("scheda tecnica di ticagrelor, 4.3") + ": si guarda a mano, prima della dose.");   /* decisione del medico, 25/12/2026 */
     if (grave) lim.push("La scheda dell'acido acetilsalicilico scrive «grave insufficienza renale» senza un numero: qui si legge clearance o eGFR sotto 30, o dialisi. È una lettura nostra.");
     if (s.scen === "pcp") lim.push("La dose di enoxaparina nella PCI primaria non è nella Tab. 6: resta " + dv() + ".");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
